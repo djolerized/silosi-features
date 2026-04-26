@@ -138,15 +138,19 @@ class Features_Hotspots_Plugin {
         if (!$post_id) { return ''; }
         $thumb_id = get_post_thumbnail_id($post_id);
         if (!$thumb_id) { return ''; }
-        $img = wp_get_attachment_image_src($thumb_id, 'large');
-        if (!$img) { return ''; }
+        $img_html = wp_get_attachment_image($thumb_id, 'full', false, [
+            'class' => 'feat-image',
+            'alt'   => '',
+            'sizes' => '100vw',
+        ]);
+        if (!$img_html) { return ''; }
         $data = get_post_meta($post_id, self::META_KEY, true);
         if (!is_array($data)) { $data = []; }
         ob_start();
         ?>
         <div class="feat-wrap <?php echo esc_attr($atts['class']); ?>" data-post="<?php echo esc_attr($post_id); ?>">
             <div class="feat-image-wrap">
-                <img src="<?php echo esc_url($img[0]); ?>" alt="" class="feat-image"/>
+                <?php echo $img_html; ?>
                 <div class="feat-hotspots-layer" aria-hidden="true">
                     <?php foreach ($data as $i => $h): 
                         $x = isset($h['x']) ? floatval($h['x']) : 50;
