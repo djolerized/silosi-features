@@ -1,0 +1,15 @@
+#feat-admin-app .feat-admin-columns{display:flex;gap:20px;align-items:flex-start}
+#feat-admin-app .feat-admin-canvas{flex:2;min-width:300px}
+#feat-admin-app .feat-admin-controls{flex:1;min-width:320px}
+#feat-admin-app .feat-image-stage{position:relative;display:inline-block;max-width:100%;border:1px solid #ddd;border-radius:8px;overflow:hidden}
+#feat-admin-app #feat-stage-img{max-width:100%;height:auto;display:block}
+#feat-stage-overlay{position:absolute;left:0;top:0;right:0;bottom:0}
+#feat-stage-overlay .feat-dot{position:absolute;margin-left:-10px;margin-top:-10px;border-radius:50%;cursor:move}
+#feat-stage-overlay .feat-dot span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:60%;height:60%;border-radius:50%}
+#feat-stage-overlay .feat-square{position:absolute;width:22px;height:22px;margin-left:-11px;margin-top:-11px;background:#111;opacity:.8;cursor:move}
+#feat-admin-app .feat-row{background:#fff;border:1px solid #e5e5e5;border-radius:6px;padding:10px;margin-top:10px}
+#feat-admin-app .feat-row-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+#feat-admin-app .feat-fields label{display:block;margin-bottom:8px}
+#feat-admin-app .feat-fields textarea{width:100%;min-height:70px}
+#feat-admin-app .feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#feat-admin-app .feat-detached{display:block;margin:8px 0}
