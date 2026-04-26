@@ -24,6 +24,7 @@
         $modal.find('.feat-modal-content').html(content);
         $modal.css({ left: targetX+'%', top: targetY+'%' }).attr('aria-hidden','false').addClass('is-visible');
         $backdrop.removeAttr('hidden');
+        $wrap.data('active-hotspot', $hs.attr('data-index'));
 
         var w = $imageWrap.width(), h = $imageWrap.height();
         var d = linePath(hx, hy, targetX, targetY, w, h);
@@ -39,6 +40,7 @@
         $wrap.find('.feat-modal').attr('aria-hidden','true').removeClass('is-visible');
         $wrap.find('.feat-backdrop').attr('hidden','hidden');
         $wrap.find('svg.feat-guideline').empty();
+        $wrap.removeData('active-hotspot');
     }
 
     $(document).on('click', '.feat-hotspot', function(e){
@@ -63,10 +65,17 @@
         closeModal($wrap);
     });
 
+    var resizeTimer;
     $(window).on('resize', function(){
-        $('.feat-modal.is-visible').each(function(){
-            var $wrap = $(this).closest('.feat-wrap');
-            closeModal($wrap);
-        });
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function(){
+            $('.feat-modal.is-visible').each(function(){
+                var $wrap = $(this).closest('.feat-wrap');
+                var idx = $wrap.data('active-hotspot');
+                if (idx === undefined || idx === null) { return; }
+                var $hs = $wrap.find('.feat-hotspot[data-index="'+idx+'"]');
+                if ($hs.length) { openModal($wrap, $hs); }
+            });
+        }, 100);
     });
 })(jQuery);
